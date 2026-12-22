@@ -1,8 +1,8 @@
-const CACHE_NAME='niki-apps-v30';
+const CACHE_NAME='niki-apps-v31';
 const APP_SHELL=[
   './',
   './index.html',
-  './public-design.css',
+  './public-design.css?v=31',
   './public.webmanifest',
   './public-pwa-install.js?v=20260822-4',
   './admin.html',

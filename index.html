@@ -2542,7 +2542,7 @@ img{max-width:100%;height:auto}
 .publicRegistrantNames ol{margin:0;padding-left:24px}
 .publicRegistrantNames li{padding:3px 0}
 </style>
-<link rel="stylesheet" href="public-design.css">
+<link rel="stylesheet" href="public-design.css?v=31">
 </head><body><div class="app"><header class="top">
   <div class="mark">N</div>
   <div class="brand brandTwoLine">
@@ -2551,7 +2551,13 @@ img{max-width:100%;height:auto}
     <small>FIT BODY CENTER</small>
   </div>
 </header><main class="content"><div class="desktop"><section class="hero"><div class="heroCopy"><div class="heroBrandBadge" aria-label="Step Aerobics With Niki">
-  <h1 class="posterTitle">Step<br>Aerobics <span>with Niki</span></h1>
+  <h1 class="posterTitle" aria-label="Step Aerobics with Niki">
+    <svg viewBox="0 0 200 112" aria-hidden="true">
+      <text x="0" y="49" textLength="102" lengthAdjust="spacingAndGlyphs">STEP</text>
+      <text x="0" y="106" textLength="198" lengthAdjust="spacingAndGlyphs">AEROBICS</text>
+    </svg>
+    <span>with Niki</span>
+  </h1>
   <span class="heroFitBody"><b>FIT</b><em>BODY CENTER</em></span>
 </div><p id="heroEditableText">MOVE. SWEAT. FEEL GOOD.</p></div></section><section class="next" id="featured" aria-label="Следваща тренировка"></section></div>
 <div class="publicIntro"><p id="heroEditableSubtitle">Енергична тренировка с музика, движение и настроение във Fit Body Center.</p><p>Cardio · Tone · Music</p><a href="#calendar">Виж целия график ↓</a><a href="https://trainwithniki.github.io/trainings/trainings.html">Всички тренировки ↗</a></div>
@@ -2805,13 +2811,6 @@ function trainingCardStatusLabel(st,s){
   return stateLabel(st,s);
 }
 
-const titleMetrics=document.createElement('canvas').getContext('2d');
-if(titleMetrics){
-  titleMetrics.font='100px Impact, monospace';
-  const width=titleMetrics.measureText('AEROBICS').width;
-  titleMetrics.font='100px monospace';
-  document.querySelector('.posterTitle').classList.toggle('hasImpact',width!==titleMetrics.measureText('AEROBICS').width);
-}
 const expandedRegistrantLists=new Set();
 function registrantListMarkup(s){
   return `<details class="publicRegistrantList" data-session-id="${esc(s.id)}" ${expandedRegistrantLists.has(s.id)?'open':''} onclick="event.stopPropagation()" ontoggle="toggleRegistrantList(this)"><summary>Записани (${(s.registrations||[]).length})</summary><div class="publicRegistrantNames" aria-live="polite">Зареждане…</div></details>`;

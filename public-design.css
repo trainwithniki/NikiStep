@@ -24,14 +24,10 @@ body { background:#edf2ef; color:var(--poster-ink); }
 .hero::after {
   inset:0;
   z-index:-1;
-  background:radial-gradient(ellipse at 76% 34%,#09c88755,transparent 62%),
-    radial-gradient(ellipse 110% 29% at -8% 44%,transparent 98%,#48e5ba66 98.5%,transparent 99.3%),
-    linear-gradient(90deg,#090d10 19%,#090d10a8 37%,transparent 62%);
-  mask-image:radial-gradient(ellipse 20% 44% at 70% 41%,transparent 76%,black 100%),
-    radial-gradient(ellipse 15% 23% at 57% 19%,transparent 55%,black 100%),
-    radial-gradient(ellipse 16% 20% at 83% 48%,transparent 61%,black 100%),
-    radial-gradient(ellipse 17% 15% at 65% 58%,transparent 80%,black 100%);
-  mask-composite:intersect;
+  background:
+    radial-gradient(ellipse 50% 54% at 22% 43%,#0d795645,transparent 68%),
+    radial-gradient(ellipse 29% 42% at 100% 14%,#11876044,transparent 73%),
+    linear-gradient(90deg,#090d10 19%,transparent 50%);
 }
 .hero .heroBrandBadge { background:none!important; }
 .desktop>.hero { container-type:inline-size; }
@@ -45,18 +41,11 @@ body { background:#edf2ef; color:var(--poster-ink); }
 .hero .heroFitBody b { color:var(--poster-mint)!important; font-size:clamp(26px,7vw,49px)!important; letter-spacing:.16em!important; }
 .hero .heroFitBody em { color:#fff!important; font-size:clamp(9px,2.4vw,16px)!important; letter-spacing:.23em!important; }
 .hero h1.posterTitle {
-  position:absolute; left:6%; top:28%; margin:0; color:white;
-  font:normal 400 15cqw/.99 Impact,"Arial Black",sans-serif;
-  text-transform:uppercase; letter-spacing:.025em;
-  transform:rotate(-5deg) skewX(-12deg) scaleX(.71);transform-origin:left;
-  text-shadow:0 3px 14px #0009;
+  position:absolute; left:6%; top:28%; width:50%; margin:0; color:white;
+  transform:rotate(-5deg);transform-origin:left;
 }
-.posterTitle span { display:block; margin-top:.2em; color:var(--poster-mint); font:normal .66em/1 "Parisienne","Segoe Script",cursive; text-transform:none; letter-spacing:0; transform:scaleX(1.22);transform-origin:left; }
-.posterTitle {white-space:nowrap}
-.posterTitle span{width:3.9em}
-.hero h1.posterTitle{left:7%}
-.hero h1.posterTitle:not(.hasImpact){font-family:system-ui,sans-serif;font-weight:950;transform:rotate(-5deg) skewX(-12deg) scaleX(.4)}
-.hero .posterTitle:not(.hasImpact) span{transform:scaleX(2)}
+.posterTitle svg {display:block;width:100%;overflow:visible;transform:skewX(-11deg);fill:white;font:900 57px system-ui,sans-serif;letter-spacing:3px}
+.posterTitle span { display:block; margin-top:.2em; color:var(--poster-mint); font:normal 8.4cqw/1 "Parisienne","Segoe Script",cursive; text-transform:none; letter-spacing:0; white-space:nowrap; }
 .posterTitle span::after { content:"";display:block;width:75%;height:.08em;background:currentColor;border-radius:100% 0;transform:rotate(-5deg); }
 .hero #heroEditableText {
   position:absolute!important; left:4%; bottom:9%; width:48%; margin:0; z-index:4;
@@ -158,7 +147,7 @@ body,.content {background:white!important}
 .closed .rowOccupancy span{color:#a12532}
 .rowMeter{margin-top:8px;background:#dfece3;border-radius:4px;overflow:hidden}
 .rowMeter i{display:block;height:6px;background:var(--poster-green)}
-.rowDeadline .bookingCloseCountdown{display:inline!important;font-size:15px;font-variant-numeric:tabular-nums;margin:0!important;white-space:nowrap}
+.rowDeadline .bookingCloseCountdown{display:inline!important;font-size:15px;font-variant-numeric:tabular-nums;margin:0 0 0 auto!important;white-space:nowrap}
 .rowDetails .sessionBookAction{margin:0;padding:0;border:0}
 .rowDetails .sessionBookBtn,.rowDetails .rowInfo{font-size:16px!important;width:100%;min-height:46px;border-radius:12px!important;letter-spacing:normal}
 .rowDetails .rowInfo{background:#edf5ee;border:0;color:var(--poster-green)}
