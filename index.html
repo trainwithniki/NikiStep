@@ -2542,7 +2542,7 @@ img{max-width:100%;height:auto}
 .publicRegistrantNames ol{margin:0;padding-left:24px}
 .publicRegistrantNames li{padding:3px 0}
 </style>
-<link rel="stylesheet" href="public-design.css?v=31">
+<link rel="stylesheet" href="public-design.css?v=32">
 </head><body><div class="app"><header class="top">
   <div class="mark">N</div>
   <div class="brand brandTwoLine">
@@ -3029,7 +3029,7 @@ function sessionCard(s){
 
   el.innerHTML=`
     <div><h4>${esc(s.title)} with ${esc(s.trainer)}</h4>
-      <div class="rowVenue">${esc(s.location)} · ${esc(s.duration)} мин</div>
+      <div class="rowVenue"><span>${esc(s.location)}</span><span class="duration">${esc(s.duration)} мин</span></div>
     </div>
     <div>
       <div class="rowOccupancy"><span>${esc(trainingCardStatusLabel(st,s))}</span><b>${reg} / ${cap} заети</b></div>

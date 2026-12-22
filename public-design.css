@@ -66,7 +66,14 @@ body { background:#edf2ef; color:var(--poster-ink); }
 .posterCalendarIcon::after { content:"";position:absolute;top:-5px;left:5px;width:2px;height:8px;border-radius:2px;background:currentColor;box-shadow:12px 0 currentColor; }
 .posterSession { background:var(--poster-pale); border-radius:16px; padding:15px; display:grid;grid-template-columns:44% 1fr;align-items:center;gap:10px; }
 .posterTime strong { display:block;color:#025125;font-size:clamp(36px,11vw,49px);line-height:1;letter-spacing:-.05em; }
-.posterTime span { display:block;margin-top:3px;font-size:14px; }
+.posterTime .duration { margin-top:6px; }
+.rowVenue { display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+.rowVenue .duration,.posterTime .duration,.posterVenue>.duration:last-child {
+  display:inline-flex;align-items:center;white-space:nowrap;
+  padding:5px 11px;border:0;border-radius:20px;
+  background:#c5efd7;color:#014b27;font-size:15px;font-weight:800;line-height:1.2;
+}
+.rowVenue .duration::before,.posterSession .duration::before { margin-right:6px; }
 .posterDate { padding-left:10px;border-left:1px solid #a6b8aa;font-size:clamp(15px,4.7vw,23px);font-weight:850;line-height:1.17; }
 .posterVenue { grid-column:1/-1;border-top:1px solid #a6b8aa;padding-top:9px;display:flex;justify-content:space-between;gap:10px;font-size:clamp(12px,3.8vw,16px); }
 .posterAvailability { display:flex;align-items:start;gap:6px;justify-content:space-between;margin:5px 0; }
