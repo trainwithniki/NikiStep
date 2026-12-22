@@ -2651,12 +2651,13 @@ function fmtCloseAt(s){
 }
 function countdownMarkup(s,compact=false){
   const cutoff=bookingCloseAt(s).getTime();
-  return `<div class="${compact?'sessionCloseTimer':'bookingCloseBox'}">
-    <div class="${compact?'sessionCloseLabel':'bookingCloseTop'}">
-      ${compact
-        ? `<span>⏳ Записването спира след</span><span>${fmtCloseAt(s)}</span>`
-        : `<div class="bookingCloseLabel">⏳ Записването спира след</div><div class="bookingCloseAt">Краен час: ${fmtCloseAt(s)}</div>`
-      }
+  if(compact)return `<div class="rowDeadline">
+    <span>Записване до ${fmtCloseAt(s)}</span>
+    <strong class="bookingCloseCountdown" data-cutoff="${cutoff}"><span data-part="days">00</span> д · <span data-part="hours">00</span>:<span data-part="minutes">00</span>:<span data-part="seconds">00</span></strong>
+  </div>`;
+  return `<div class="bookingCloseBox">
+    <div class="bookingCloseTop">
+      <div class="bookingCloseLabel">⏳ Записването спира след</div><div class="bookingCloseAt">Краен час: ${fmtCloseAt(s)}</div>
     </div>
     <div class="bookingCloseCountdown" data-cutoff="${cutoff}">
       <div class="countUnit"><strong data-part="days">00</strong><span>дни</span></div>
@@ -3017,54 +3018,36 @@ function sessionCard(s){
   const free=Math.max(0,cap-reg);
   const pct=Math.min(100,reg/cap*100);
   const el=document.createElement('div');
-  el.className='session '+st;
+  el.className='rowDetails '+st;
   const announcement=String(s.announcement||'').trim();
 
   const ownBooking=st!=='completed'&&!!window.nikiBookings?.has(s.id);
   const bookingAction = ownBooking
-    ? `<div class="sessionBookAction ownBookingActions"><button class="sessionBookBtn cancelBookingBtn" onclick="event.stopPropagation();openCancelBooking('${s.id}')">ОТПИШИ СЕ</button><button class="sessionBookBtn friendBookingBtn" onclick="event.stopPropagation();openFriendBook('${s.id}')">ЗАПИШИ ПРИЯТЕЛ</button></div>`
+    ? `<div class="sessionBookAction ownBookingActions"><button class="sessionBookBtn cancelBookingBtn" onclick="event.stopPropagation();openCancelBooking('${s.id}')">Отпиши се</button><button class="sessionBookBtn friendBookingBtn" onclick="event.stopPropagation();openFriendBook('${s.id}')">Запиши приятел</button></div>`
     : st==='open'
-    ? `<div class="sessionBookAction"><button class="sessionBookBtn" ${free>0?`onclick="event.stopPropagation();openBook('${s.id}')"`:'disabled'}>${free>0?'ЗАПИШИ СЕ':'НЯМА МЕСТА'}</button></div>`
+    ? `<div class="sessionBookAction"><button class="sessionBookBtn" ${free>0?`onclick="event.stopPropagation();openBook('${s.id}')"`:'disabled'}>${free>0?'Запиши се':'Няма места'}</button></div>`
     : '';
 
   el.innerHTML=`
-    <div class="sessionTopVisual">
-      <div class="sessionDateBig">
-        <strong class="sessionDDMM">${fmtDDMM(s.date)}</strong>
-        <span class="insideWeekday">${dayName(s.date)}</span>
-        <span class="sessionTimeInDate">${esc(s.time)}</span>
-      </div>
-      <div class="sessionMainInfo">
-        ${trainingBrandMarkup(s)}
-        <div class="sessionVenue">${esc(s.location)}</div>
-        <div class="sessionStatusRow"><span class="status ${st}">${trainingCardStatusLabel(st,s)}</span></div>
-      </div>
-      <div class="stepArtwork sessionStepArtwork" aria-hidden="true"><img src="assets/training-art/step-aerobics.webp" alt=""></div>
+    <div><h4>${esc(s.title)} with ${esc(s.trainer)}</h4>
+      <div class="rowVenue">${esc(s.location)} · ${esc(s.duration)} мин</div>
     </div>
-
-    <div class="sessionStats">
-      <div class="sessionStopwatch"><div class="sessionStopwatchInner"><strong>${s.duration}</strong><span>МИН.</span></div></div>
-      <div class="sessionCapacity">
-        <div class="sessionCapacityNums">
-          <div><span>ЗАЕТИ</span><strong>${reg}</strong></div>
-          <div class="right"><span>СВОБОДНИ</span><strong>${free}</strong></div>
-        </div>
-        <div class="sessionCapacityBar"><i style="width:${pct}%"></i></div>
-      </div>
+    <div>
+      <div class="rowOccupancy"><span>${esc(trainingCardStatusLabel(st,s))}</span><b>${reg} / ${cap} заети</b></div>
+      <div class="rowMeter"><i style="width:${pct}%"></i></div>
     </div>
-
     ${st==='open'?countdownMarkup(s,true):''}
     ${bookingAction}
     ${registrantListMarkup(s)}
     ${announcement?`<div class="sessionAnnouncement">${esc(announcement)}</div>`:''}
   `;
 
-  // Inactive cards can show information/countdown, but never start booking.
   if(st==='upcoming'||st==='closed'){
-    el.style.cursor='pointer';
-    el.onclick=()=>showInactive(s.id);
-  }else{
-    el.style.cursor='default';
+    const info=document.createElement('button');
+    info.className='rowInfo';
+    info.textContent='Информация за записването';
+    info.onclick=()=>showInactive(s.id);
+    el.querySelector('details').before(info);
   }
   const row=document.createElement('details');
   row.className='scheduleRow '+st;
@@ -3372,7 +3355,7 @@ document.getElementById('personPhone')?.addEventListener('input',()=>setPhoneErr
 renderAll();
 setInterval(renderCalendar,60000);
 setInterval(()=>{
-  if(document.querySelector('.pill.upcoming,.status.upcoming')){
+  if(document.querySelector('.pill.upcoming,.scheduleRow.upcoming')){
     renderFeatured();
     renderSessions();
     startBookingCloseCountdowns();

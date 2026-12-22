@@ -148,8 +148,22 @@ body,.content {background:white!important}
 #calendar .day{max-width:48px!important;justify-self:center;width:100%}
 .schedule .calendarCountdown{font-size:13px!important;line-height:1.45}
 .schedule .calendarCountdown strong{color:var(--poster-green)!important}
-.scheduleRow .sessionBookBtn{font-size:14px!important;width:100%}
-.scheduleRow .sessionStatusRow .status{white-space:normal!important;text-align:center}
+.rowDetails{display:grid;gap:14px;padding:17px 4px 0;border-bottom:1px solid #d5dfd9;font-size:14px}
+.rowDetails h4{font-size:19px;letter-spacing:-.02em;margin:0 0 4px}
+.rowVenue,.rowDeadline{color:#49574f}
+.rowOccupancy,.rowDeadline{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px}
+.rowOccupancy b{white-space:nowrap;margin-left:auto}
+.open .rowOccupancy span,.rowDeadline strong{color:var(--poster-green)}
+.upcoming .rowOccupancy span{color:#855000}
+.closed .rowOccupancy span{color:#a12532}
+.rowMeter{margin-top:8px;background:#dfece3;border-radius:4px;overflow:hidden}
+.rowMeter i{display:block;height:6px;background:var(--poster-green)}
+.rowDeadline .bookingCloseCountdown{display:inline!important;font-size:15px;font-variant-numeric:tabular-nums;margin:0!important;white-space:nowrap}
+.rowDetails .sessionBookAction{margin:0;padding:0;border:0}
+.rowDetails .sessionBookBtn,.rowDetails .rowInfo{font-size:16px!important;width:100%;min-height:46px;border-radius:12px!important;letter-spacing:normal}
+.rowDetails .rowInfo{background:#edf5ee;border:0;color:var(--poster-green)}
+.rowDetails .publicRegistrantList{margin:-8px 0 0;background:none;border:0}
+.rowDetails summary{font-size:15px;padding:12px 0;min-height:44px}
 .schedule .calBtn{width:44px;height:44px;border:none;background:none;box-shadow:none;color:var(--poster-green);font-size:30px}
 .schedule .days,.schedule .week{grid-template-columns:repeat(7,1fr)!important;gap:0!important}
 .schedule .week{margin:14px 0 4px;font-size:13px}
