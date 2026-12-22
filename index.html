@@ -2542,7 +2542,7 @@ img{max-width:100%;height:auto}
 .publicRegistrantNames ol{margin:0;padding-left:24px}
 .publicRegistrantNames li{padding:3px 0}
 </style>
-<link rel="stylesheet" href="public-design.css?v=32">
+<link rel="stylesheet" href="public-design.css?v=33">
 </head><body><div class="app"><header class="top">
   <div class="mark">N</div>
   <div class="brand brandTwoLine">
@@ -2852,6 +2852,20 @@ function sessionSummary(s,booking=false){
     <div class="posterDate">${esc(dayNameTitle(s.date))}<br>${esc(date)}</div>
     <div class="posterVenue"><span class="venueName">${esc(s.location)}</span>${booking?duration:'<span>MultiSport</span>'}</div>`;
 }
+function occupancyMarkup(s,state,used,capacity){
+  const full=state==='open' && used>=capacity;
+  const label=full?'Групата е пълна':trainingCardStatusLabel(state,s);
+  const percent=Math.min(100,used/capacity*100);
+  return `<div class="occupancy ${full?'full':state}">
+    <div class="occupancyHeader">
+      <span class="bookingStateText">${esc(label)}</span>
+      <span class="seatCount"><strong>${used}</strong> / ${capacity} заети</span>
+    </div>
+    <div class="seatTrack" role="meter" aria-label="Заети места" aria-valuemin="0" aria-valuemax="${capacity}" aria-valuenow="${Math.min(used,capacity)}" style="--places:${capacity}">
+      <i style="width:${percent}%"></i>
+    </div>
+  </div>`;
+}
 function renderFeatured(){
   visibleBookings.clear();
   const s=nextSession(),box=document.getElementById('featured'),sticky=document.getElementById('sticky');
@@ -2860,7 +2874,7 @@ function renderFeatured(){
   sticky.classList.toggle('posterActionVisible',!!featuredActionObserver);
   if(!s){box.innerHTML=heading+'<p>Няма обявени тренировки.</p>';sticky.innerHTML='';sticky.classList.remove('hasOwnBooking');return}
   const st=bookingState(s),reg=(s.registrations||[]).length,free=Math.max(0,s.capacity-reg);
-  const cap=Math.max(1,Number(s.capacity)||1),pct=Math.min(100,reg/cap*100);
+  const cap=Math.max(1,Number(s.capacity)||1);
   const announcement=String(s.announcement||'').trim();
   // A completed booking is history, not an active personal booking.
   // This also lets the next session show its own normal booking action.
@@ -2878,8 +2892,7 @@ function renderFeatured(){
     ${announcement?`<div class="importantAnnouncement">${esc(announcement)}</div>`:''}
     <div class="posterAvailability"><strong>${free} свободни места</strong>${registrantListMarkup(s)}</div>
     ${button}
-    <div class="posterStatus"><span class="pill ${st}">${trainingCardStatusLabel(st,s)}</span><small>${reg} / ${cap} заети</small></div>
-    <div class="capacityBar"><i style="width:${pct}%"></i></div>
+    ${occupancyMarkup(s,st,reg,cap)}
     ${st==='open'?countdownMarkup(s,false):''}`;
 
   const featuredAction=box.querySelector('.ownBookingActions, .mainBtn');
@@ -3015,7 +3028,6 @@ function sessionCard(s){
   const reg=(s.registrations||[]).length;
   const cap=Math.max(1,Number(s.capacity)||1);
   const free=Math.max(0,cap-reg);
-  const pct=Math.min(100,reg/cap*100);
   const el=document.createElement('div');
   el.className='rowDetails '+st;
   const announcement=String(s.announcement||'').trim();
@@ -3031,10 +3043,7 @@ function sessionCard(s){
     <div><h4>${esc(s.title)} with ${esc(s.trainer)}</h4>
       <div class="rowVenue"><span>${esc(s.location)}</span><span class="duration">${esc(s.duration)} мин</span></div>
     </div>
-    <div>
-      <div class="rowOccupancy"><span>${esc(trainingCardStatusLabel(st,s))}</span><b>${reg} / ${cap} заети</b></div>
-      <div class="rowMeter"><i style="width:${pct}%"></i></div>
-    </div>
+    ${occupancyMarkup(s,st,reg,cap)}
     ${st==='open'?countdownMarkup(s,true):''}
     ${bookingAction}
     ${registrantListMarkup(s)}
@@ -3354,7 +3363,7 @@ document.getElementById('personPhone')?.addEventListener('input',()=>setPhoneErr
 renderAll();
 setInterval(renderCalendar,60000);
 setInterval(()=>{
-  if(document.querySelector('.pill.upcoming,.scheduleRow.upcoming')){
+  if(document.querySelector('.occupancy.upcoming,.scheduleRow.upcoming')){
     renderFeatured();
     renderSessions();
     startBookingCloseCountdowns();

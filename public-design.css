@@ -86,10 +86,25 @@ body { background:#edf2ef; color:var(--poster-ink); }
 #featured .mainBtn:disabled { background:#e7ece9!important;color:#49574f!important; }
 #featured .mainBtn>span { position:absolute;right:14px; }
 #featured .ownBookingActions .mainBtn { font-size:12px; }
-.posterStatus { display:flex;align-items:center;justify-content:space-between;gap:8px;margin:9px 0 5px; }
-.posterStatus .pill { margin:0;box-shadow:none!important;background:transparent!important;color:#505b56!important; }
-.posterStatus .pill.open { color:var(--poster-green)!important; }
-.posterStatus .pill.upcoming { color:#855000!important; }
+#featured .occupancy {margin:14px 0}
+.occupancyHeader {display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:clamp(13px,3.55vw,15px)}
+.bookingStateText {font-weight:700;color:#505b56}
+.occupancy.open .bookingStateText {display:inline-flex;align-items:center;gap:9px;color:#01633b;padding-left:4px}
+.occupancy.open .bookingStateText::before {content:"";width:8px;height:8px;border-radius:50%;background:#03ac65;box-shadow:0 0 0 4px #d5f7e6}
+@media(prefers-reduced-motion:no-preference){
+  .occupancy.open .bookingStateText::before {animation:bookingPulse 2.4s ease-out infinite}
+}
+@keyframes bookingPulse {
+  0% {box-shadow:0 0 0 0 #03ac6566}
+  75%,100% {box-shadow:0 0 0 7px #03ac6500}
+}
+.occupancy.upcoming .bookingStateText {color:#855000}
+.occupancy.closed .bookingStateText,.occupancy.full .bookingStateText {color:#a12532}
+.seatCount {margin-left:auto;background:#073f30;color:white;padding:5px 12px;border-radius:20px;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+.seatCount strong {color:#89ffc4;font-size:1.25em;line-height:1}
+.seatTrack {height:10px;margin-top:10px;overflow:hidden;border-radius:10px;background:#dfece7;position:relative}
+.seatTrack i {display:block;height:100%;background:linear-gradient(90deg,#00633c,#0bc583)}
+.seatTrack::after {content:"";position:absolute;inset:0;background:linear-gradient(to left,#fff 1.5px,transparent 1.5px) 0 0 / max(5px,calc(100% / var(--places))) 100%}
 #featured .bookingCloseBox { margin:9px 0 0;box-shadow:none!important; }
 .publicIntro { padding:12px 16px; font-size:13px; }
 .publicIntro p { margin:0 0 5px; }
@@ -124,8 +139,6 @@ body,.content {background:white!important}
 .venueName:before{border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:radial-gradient(currentColor 20%,transparent 22%)}
 #featured .mainBtn{margin:0!important;font-size:22px}
 #featured .mainBtn.waiting,#featured .mainBtn:disabled{font-size:15px}
-#featured .capacityBar,#featured .capacityBar i{height:10px;border-radius:10px;background:#d3e8d7!important}
-#featured .capacityBar i{display:block;background:var(--poster-green)!important}
 #featured .bookingCloseBox,.schedule .calendarCountdown{background:var(--poster-pale)!important;border:0!important;border-radius:12px;padding:10px!important;color:var(--poster-ink)!important}
 #featured .bookingCloseCountdown{display:flex;justify-content:space-between;margin:5px 0 0}
 #featured .countUnit{display:flex;align-items:baseline;gap:3px;background:none;border:0;padding:0;box-shadow:none}
@@ -147,13 +160,8 @@ body,.content {background:white!important}
 .rowDetails{display:grid;gap:14px;padding:17px 4px 0;border-bottom:1px solid #d5dfd9;font-size:14px}
 .rowDetails h4{font-size:19px;letter-spacing:-.02em;margin:0 0 4px}
 .rowVenue,.rowDeadline{color:#49574f}
-.rowOccupancy,.rowDeadline{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px}
-.rowOccupancy b{white-space:nowrap;margin-left:auto}
-.open .rowOccupancy span,.rowDeadline strong{color:var(--poster-green)}
-.upcoming .rowOccupancy span{color:#855000}
-.closed .rowOccupancy span{color:#a12532}
-.rowMeter{margin-top:8px;background:#dfece3;border-radius:4px;overflow:hidden}
-.rowMeter i{display:block;height:6px;background:var(--poster-green)}
+.rowDeadline{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px}
+.rowDeadline strong{color:var(--poster-green)}
 .rowDeadline .bookingCloseCountdown{display:inline!important;font-size:15px;font-variant-numeric:tabular-nums;margin:0 0 0 auto!important;white-space:nowrap}
 .rowDetails .sessionBookAction{margin:0;padding:0;border:0}
 .rowDetails .sessionBookBtn,.rowDetails .rowInfo{font-size:16px!important;width:100%;min-height:46px;border-radius:12px!important;letter-spacing:normal}
