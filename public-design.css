@@ -18,7 +18,8 @@ body { background:#edf2ef; color:var(--poster-ink); }
 .hero::before,.hero::after { content:""; position:absolute; pointer-events:none; }
 .hero::before {
   inset:0;
-  background:url("assets/hero-niki-portrait.jpg") no-repeat left 19cqw bottom / auto 126%;
+  background:url("assets/hero-niki-portrait.jpg") no-repeat left 23cqw bottom / auto 126%;
+  mask-image:linear-gradient(to right,transparent 23%,black 39%);
   z-index:-2;
 }
 .hero::after {
@@ -40,18 +41,26 @@ body { background:#edf2ef; color:var(--poster-ink); }
 .hero .heroFitBody b,.hero .heroFitBody em { display:block; animation:none!important; background:none!important; -webkit-text-fill-color:currentColor!important; text-shadow:none!important;text-align:left!important; }
 .hero .heroFitBody b { color:var(--poster-mint)!important; font-size:clamp(26px,7vw,49px)!important; letter-spacing:.16em!important; }
 .hero .heroFitBody em { color:#fff!important; font-size:clamp(9px,2.4vw,16px)!important; letter-spacing:.23em!important; }
-.hero h1.posterTitle {
-  position:absolute; left:6%; top:28%; width:50%; margin:0; color:white;
-  transform:rotate(-5deg);transform-origin:left;
-}
-.posterTitle svg {display:block;width:100%;overflow:visible;transform:skewX(-11deg);fill:white;font:900 57px system-ui,sans-serif;letter-spacing:3px}
-.posterTitle span { display:block; margin-top:.2em; color:var(--poster-mint); font:normal 8.4cqw/1 "Parisienne","Segoe Script",cursive; text-transform:none; letter-spacing:0; white-space:nowrap; }
-.posterTitle span::after { content:"";display:block;width:75%;height:.08em;background:currentColor;border-radius:100% 0;transform:rotate(-5deg); }
-.hero #heroEditableText {
-  position:absolute!important; left:4%; bottom:9%; width:48%; margin:0; z-index:4;
-  color:white; font-size:2.25cqw;font-weight:850;letter-spacing:.09em;white-space:normal;
-  text-transform:uppercase;text-shadow:0 2px 6px #000;
-}
+.hero h1.posterTitle {position:absolute;margin:0;transform-origin:left;left:5%;top:26%;width:51%;transform:rotate(-2deg)}
+.posterTitle svg{display:block;width:100%;overflow:visible;transform:skewX(-4deg);fill:none}
+.hero .heroFitBody b{line-height:1}
+.hero .beat{max-width:38%;overflow-wrap:anywhere}
+.hero .beat.custom{font-size:2.6cqw;white-space:pre-line}
+.posterTitle .signature{width:93%;margin:1.9cqw 0 0 2%;transform:none;fill:#3affb3;filter:drop-shadow(0 0 4px #0fff9340)}
+.beat{position:absolute;bottom:10%;left:5%;font:900 4.7cqw/1.1 system-ui;letter-spacing:-.03em;transform:skewX(-7deg);color:white}
+.beat b{color:#5dffbe}
+.beat small{display:flex;align-items:center;gap:2cqw;font-size:2.9cqw;letter-spacing:.28em;color:#75ffcd;margin-top:1.65cqw}
+.wave{display:flex;gap:.65cqw;height:4cqw;align-items:center}
+.wave i{background:linear-gradient(#69ffb8,#39dafa);border-radius:8px;width:.65cqw;height:100%;animation:music .75s ease-in-out infinite alternate}
+.wave i:nth-child(2n){animation-delay:-.42s;height:70%}
+.wave i:nth-child(3n){animation-duration:.46s}
+.wave i:first-child,.wave i:last-child{height:40%}
+@keyframes music{from{transform:scaleY(.28)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.wave i{animation:none}}
+.tube,.halo,.rim{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tube{stroke:url(#led);stroke-width:7.4}
+.halo{stroke:url(#led);stroke-width:8;filter:blur(7px);opacity:.59}
+.rim{stroke:white;stroke-width:2.7;opacity:.56}
 #featured.next {
   position:relative; z-index:1; background:white!important; color:var(--poster-ink);
   margin:-17px 0 0!important; padding:24px 15px 15px!important;
